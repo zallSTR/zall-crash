@@ -3,82 +3,80 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ZALL × CRASH</title>
+<meta name="theme-color" content="#080b14">
+<title>ZALL × CRASH | KILLUA</title>
 <style>
-:root{--bg:#080d18;--panel:#111c30;--card:#172640;--accent:#38aaff;--text:#f2f6ff;--muted:#91a5c2}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif;min-height:100vh}
-body.purple{--accent:#a879ff;--panel:#1b1530;--card:#292044}body.red{--accent:#ff6464;--panel:#28151c;--card:#38202b}
-body.glass .card,body.glass .panel{background:linear-gradient(135deg,#ffffff18,#ffffff05);border:1px solid #ffffff35;backdrop-filter:blur(14px);box-shadow:0 12px 30px #0006}
-button,input,textarea{font:inherit}button{border:0;border-radius:10px;padding:12px 15px;background:var(--accent);color:#06111e;font-weight:bold;cursor:pointer}
-input,textarea{width:100%;padding:13px;border-radius:10px;border:1px solid #34445e;background:#0c1423;color:white;outline:none}
-h1,h2,h3,p{margin-top:0}.muted{color:var(--muted);font-size:13px}.hidden{display:none!important}
-#login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:22px}
-.login-card{width:100%;max-width:390px;padding:25px;background:var(--panel);border:1px solid #263b59;border-radius:22px;text-align:center}
-video{width:100%;max-height:175px;object-fit:cover;border-radius:14px;margin-bottom:16px}
-.login-card input{margin:7px 0}.login-card button{width:100%;margin-top:12px}
-#app{display:none;min-height:100vh}header{position:sticky;top:0;z-index:5;background:var(--panel);padding:13px 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #263b59}
-header button{padding:9px 12px}.brand{font-weight:900;letter-spacing:1px}main{padding:18px;max-width:850px;margin:auto}
-.card{background:var(--panel);border:1px solid #263b59;padding:17px;border-radius:17px;margin-bottom:14px}
-.hero{background:linear-gradient(130deg,#123c65,#151b35);border:1px solid #28649b}.hero h1{font-size:25px;margin-bottom:7px}.status{color:#65e6a4;font-size:12px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.tile{background:var(--card);border:1px solid #293d5b;border-radius:14px;padding:16px;text-align:left;color:var(--text);min-height:90px}.tile span{display:block;font-size:23px;margin-bottom:9px}
-#drawer{position:fixed;inset:0;z-index:10;background:#0009;display:none}#drawer.open{display:block}.drawer-box{width:min(290px,82vw);height:100%;background:var(--panel);padding:22px;box-shadow:10px 0 40px #0008}
-.drawer-box button{display:block;width:100%;text-align:left;margin:9px 0;background:var(--card);color:var(--text)}
-.tool{margin:12px 0}textarea{min-height:90px;resize:vertical}footer{text-align:center;color:var(--muted);font-size:11px;padding:25px}
-.bottom{position:sticky;bottom:0;background:var(--panel);display:flex;justify-content:space-around;padding:10px 3px;border-top:1px solid #263b59}.bottom button{background:transparent;color:var(--text);font-size:11px;padding:8px}
-</style>
-</head>
-<body>
-<section id="login"><div class="login-card">
-<video id="intro" autoplay playsinline controls preload="auto"><source src="killua.mp4" type="video/mp4"></video>
-<h2>ZALL × CRASH</h2><p class="muted">SECURITY &amp; UTILITY PANEL</p>
-<input id="username" placeholder="Username" autocomplete="username">
-<input id="password" type="password" placeholder="Password" autocomplete="current-password">
-<button onclick="login()">SIGN IN</button><p class="muted" style="margin-top:15px">DEVELOPMENT BUILD • DEMO LOGIN</p>
-</div></section>
-<div id="app">
-<header><button onclick="toggleMenu()">☰</button><div class="brand">ZALL × CRASH</div><button onclick="showPage('settings')">⚙</button></header>
-<div id="drawer" onclick="toggleMenu()"><div class="drawer-box" onclick="event.stopPropagation()">
-<h2>ZALL MENU</h2><p class="muted">CONTROL PANEL</p>
-<button onclick="go('home')">⌂ Home</button><button onclick="go('tools')">🛠 Tools Center</button><button onclick="go('protection')">🛡 Protection Center</button><button onclick="go('buglab')">🧪 Bug Lab</button><button onclick="go('settings')">⚙ Settings</button><button onclick="logout()">↪ Logout</button>
-</div></div>
-<main>
-<section id="home" class="page">
-<div class="card hero"><p class="status">● SYSTEM ONLINE</p><h1>WELCOME BACK, FOUNDER.</h1><p class="muted">Your control panel is ready.</p></div>
-<div class="card"><p class="muted">ACCESS LEVEL</p><h2>FOUNDER</h2><p class="muted">ZALL × CRASH • DEVELOPMENT BUILD</p></div>
-<h3>QUICK ACCESS</h3><div class="grid">
-<button class="tile" onclick="showPage('tools')"><span>🛠️</span>TOOLS CENTER</button><button class="tile" onclick="showPage('protection')"><span>🛡️</span>PROTECTION</button>
-<button class="tile" onclick="showPage('buglab')"><span>🧪</span>BUG LAB</button><button class="tile" onclick="showPage('settings')"><span>⚙️</span>SETTINGS</button></div>
-<div class="card" style="margin-top:15px"><h3>UPDATE INFORMATION</h3><p class="muted">Welcome to the first dashboard development build. More features coming soon.</p></div>
-</section>
-<section id="tools" class="page hidden"><h2>🛠 TOOLS CENTER</h2><p class="muted">Your collection of useful tools.</p>
-<div class="card"><h3>✍️ TEXT TOOLS</h3><textarea id="textInput" placeholder="Masukkan teks di sini..."></textarea><div class="grid">
-<button onclick="convertText('upper')">UPPERCASE</button><button onclick="convertText('lower')">lowercase</button><button onclick="convertText('reverse')">Reverse</button><button onclick="countWords()">Word Counter</button></div><p id="textResult" class="muted"></p></div>
-<div class="card"><h3>🔐 SECURITY TOOLS</h3><div class="tool"><button onclick="makePassword()">Generate Password</button><input id="passwordResult" placeholder="Hasil password" readonly></div>
-<div class="tool"><input id="urlInput" placeholder="Masukkan alamat website"><button onclick="checkURL()">Check URL Format</button><p id="urlResult" class="muted"></p></div></div>
-<div class="card"><h3>💻 DEVELOPER TOOLS</h3><textarea id="jsonInput" placeholder='Masukkan JSON, contoh: {"name":"Zall"}'></textarea><button onclick="formatJSON()">Format JSON</button><textarea id="jsonOutput" placeholder="Hasil JSON" readonly></textarea></div>
-<div class="card"><h3>🧰 UTILITY TOOLS</h3><input id="calcInput" placeholder="Contoh: 12 + 5"><button onclick="calculate()">Calculate</button><p id="calcResult" class="muted"></p></div>
-<div class="card"><h3>📥 DOWNLOADER</h3><p class="muted">Buka tautan file langsung dari sumber yang mengizinkan pengunduhan.</p><input id="downloadURL" placeholder="Masukkan URL file resmi"><button onclick="openDownload()">OPEN DOWNLOAD LINK</button><p class="muted">Tidak mendukung bypass akses atau pembatasan platform.</p></div>
-</section>
-<section id="protection" class="page hidden"><h2>🛡 PROTECTION CENTER</h2><div class="card"><h3>Basic Safety Center</h3><p class="muted">Panduan keamanan akun dan aktivitas digital.</p><button onclick="alert('Gunakan password unik dan aktifkan verifikasi dua langkah.')">Account Safety Tips</button></div><div class="card"><h3>Link Safety</h3><p class="muted">Pemeriksaan format URL tidak menjamin sebuah link aman.</p><button onclick="showPage('tools')">Open URL Checker</button></div></section>
-<section id="buglab" class="page hidden"><h2>🧪 BUG LAB</h2><div class="card"><h3>JSON Validator</h3><p class="muted">Uji struktur JSON secara lokal.</p><button onclick="showPage('tools')">Open JSON Tool</button></div><div class="card"><h3>Testing Workspace</h3><p class="muted">Area pengujian fitur lokal yang tidak mengganggu perangkat lain.</p></div></section>
-<section id="settings" class="page hidden"><h2>⚙ SETTINGS</h2><div class="card"><h3>THEME CUSTOMIZER</h3><p class="muted">Pilih tampilan dashboard.</p><div class="grid"><button onclick="setTheme('blue')">Cyber Blue</button><button onclick="setTheme('purple')">Purple</button><button onclick="setTheme('red')">Red</button><button onclick="setTheme('glass')">3D Glass</button></div></div><div class="card"><h3>ABOUT</h3><p>ZALL × CRASH</p><p class="muted">Version 1.0 • Development Build</p></div><button onclick="logout()">LOG OUT</button></section>
-</main>
-<div class="bottom"><button onclick="showPage('home')">⌂<br>Home</button><button onclick="showPage('tools')">🛠<br>Tools</button><button onclick="showPage('protection')">🛡<br>Protect</button><button onclick="showPage('buglab')">🧪<br>Bug Lab</button><button onclick="showPage('settings')">⚙<br>Settings</button></div>
-<footer>ZALL × CRASH • BUILT FOR UTILITY</footer></div>
-<script>
-function login(){let u=document.getElementById('username').value.trim(),p=document.getElementById('password').value;if(!u||!p){alert('Isi username dan password demo terlebih dahulu.');return}document.getElementById('login').style.display='none';document.getElementById('app').style.display='block';showPage('home')}
-function logout(){document.getElementById('app').style.display='none';document.getElementById('login').style.display='flex';document.getElementById('password').value=''}
-function toggleMenu(){document.getElementById('drawer').classList.toggle('open')}
-function go(id){showPage(id);toggleMenu()}
-function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');window.scrollTo(0,0)}
-function setTheme(t){document.body.classList.remove('purple','red','glass');if(t!=='blue')document.body.classList.add(t)}
-function convertText(type){let v=document.getElementById('textInput').value;if(type==='upper')v=v.toUpperCase();if(type==='lower')v=v.toLowerCase();if(type==='reverse')v=[...v].reverse().join('');document.getElementById('textResult').textContent=v}
-function countWords(){let v=document.getElementById('textInput').value.trim();document.getElementById('textResult').textContent=(v?v.split(/\s+/).length:0)+' kata • '+v.length+' karakter'}
-function makePassword(){let chars='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%';let values=new Uint32Array(16);crypto.getRandomValues(values);document.getElementById('passwordResult').value=Array.from(values,n=>chars[n%chars.length]).join('')}
-function checkURL(){let v=document.getElementById('urlInput').value.trim();try{let u=new URL(v);document.getElementById('urlResult').textContent=(u.protocol==='https:'||u.protocol==='http:')?'Format URL valid. Keamanan situs belum terverifikasi.':'Gunakan URL HTTP atau HTTPS.'}catch(e){document.getElementById('urlResult').textContent='Format URL tidak valid.'}}
-function formatJSON(){try{let data=JSON.parse(document.getElementById('jsonInput').value);document.getElementById('jsonOutput').value=JSON.stringify(data,null,2)}catch(e){document.getElementById('jsonOutput').value='JSON tidak valid.'}}
-function calculate(){let v=document.getElementById('calcInput').value.trim();if(!/^[0-9+\-*/(). %]+$/.test(v)){document.getElementById('calcResult').textContent='Ekspresi tidak valid.';return}try{let result=Function('"use strict";return ('+v+')')();document.getElementById('calcResult').textContent=Number.isFinite(result)?'Hasil: '+result:'Hasil tidak valid.'}catch(e){document.getElementById('calcResult').textContent='Periksa kembali hitungan.'}}
-function openDownload(){let v=document.getElementById('downloadURL').value.trim();try{let u=new URL(v);if(u.protocol!=='https:'){alert('Gunakan tautan HTTPS.');return}window.open(u.href,'_blank','noopener')}catch(e){alert('URL tidak valid.')}}
-</script>
-</body>
-</html>
+:root{
+  --bg:#070a12;
+  --panel:rgba(13,20,35,.82);
+  --line:rgba(130,166,255,.22);
+  --text:#eef3ff;
+  --muted:#9aa8c2;
+  --accent:#55aaff;
+  --electric:#7cc4ff;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,system-ui,Arial,sans-serif;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* ===== BACKGROUND MANGA + PETIR TIPIS ===== */
+.manga-bg{
+  position:fixed; inset:0; z-index:0; pointer-events:none;
+  /* GANTI DISINI - taro 3 foto manga killua lu */
+  background-image:
+    linear-gradient(to bottom, rgba(7,10,18,.92), rgba(7,10,18,.78)),
+    url('manga1.jpg'),
+    url('manga2.jpg'),
+    url('manga3.jpg');
+  background-size: cover, 33.4% auto, 33.4% auto, 33.4% auto;
+  background-position: center, left top, center top, right top;
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat;
+  filter: grayscale(1) contrast(1.1);
+  opacity:.55;
+}
+.manga-bg:after{
+  content:""; position:absolute; inset:0;
+  background:
+    radial-gradient(ellipse at 80% 0%, rgba(20,39,71,.9), transparent 45%),
+    radial-gradient(ellipse at 10% 80%, rgba(16,27,49,.9), transparent 40%);
+}
+
+/* PETIR TIPIS */
+.lightning{
+  position:fixed; inset:0; z-index:1; pointer-events:none; opacity:.35;
+}
+.lightning i{
+  position:absolute; width:1px; height:180px;
+  background:linear-gradient(to bottom, transparent, var(--electric), transparent);
+  transform:rotate(18deg);
+  filter:blur(.3px);
+  animation: blink 2.8s infinite;
+}
+.lightning i:nth-child(1){ left:12%; top:-20px; height:240px; }
+.lightning i:nth-child(2){ left:48%; top:30%; height:160px; animation-delay:.7s; }
+.lightning i:nth-child(3){ left:82%; top:10%; height:200px; animation-delay:1.3s; }
+.lightning i:nth-child(4){ left:68%; top:60%; height:140px; animation-delay:1.9s; }
+@keyframes blink{ 0%,100%{opacity:.15} 50%{opacity:1} }
+
+button,input,textarea{font:inherit}
+.app{max-width:1100px;margin:auto;padding:18px 16px 92px;position:relative;z-index:2}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.menu{width:44px;height:44px;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--text);font-size:22px;cursor:pointer}
+.brand{font-weight:900;letter-spacing:1.4px}
+.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2.5px;font-weight:600;margin-top:2px}
+.brand b{color:var(--electric)}
+.topright{margin-left:auto;color:var(--muted);font-size:12px}
+
+/* HERO KILLUA */
+.hero{
+  border:1px solid var(--line);border-radius:24px;padding:22px;
+  /* GANTI DISINI - foto killua utama lu */
+  background:
+    linear-gradient(90deg, rgba(8,12,22,.96) 42%, rgba(8,12,22,.45) 70%, rgba(8,12,22,.15)),
+    url('killua-hero.jpg') right center
